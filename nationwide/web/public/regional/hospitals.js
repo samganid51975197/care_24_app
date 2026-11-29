@@ -102,6 +102,9 @@ hospitalRows.push(
 ['부산','사상','부산보훈병원','보훈병원'],['대전','대덕','대전보훈병원','보훈병원'],['인천','미추홀','인천보훈병원','보훈병원']
 );
 const hospitals=hospitalRows.map((h,i)=>({region:h[0],city:h[1],name:h[2],type:h[3],id:h[4]||`hospital-${i+1}`,specialty:h[5]||'',hospiceServices:h[6]||'',hospice:Boolean(h[6]),veterans:h[3]==='보훈병원'}));
+// Enrich the existing nationwide-directory entry with verified HIRA details.
+const hwahong=hospitals.find(h=>h.id==='hospital-186');
+if(hwahong)Object.assign(hwahong,{address:'경기도 수원시 권선구 호매실로90번길 98, (호매실동)',phone:'031-278-0119',inpatientBeds:228,inpatientVerified:true,inpatientSpecialties:['성형외과','정형외과'],inpatientSourceDate:'2026-06',directoryVerified:true,directoryHidden:false,source:'https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?isNewWindow=Y&isPopupYn=Y&ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQyIyQ3IyQwMCQ0NjEwMDIjODEjJDEjJDYjJDgz',sourceLabel:'건강보험심사평가원 의료기관·입원병상 현황'});
 [['대구','W병원','관절·수지접합'],['경기','윌스기념병원','척추'],['강원','원주센텀병원','관절·정형'],['충남','천안우리병원','척추'],['전북','전주우리병원','척추'],['전남','순천하나병원','관절·정형'],['전남','목포미래병원','척추'],['경북','포항우리병원','척추'],['제주','제주우리병원','척추']].forEach(([region,name,specialty])=>{const h=hospitals.find(x=>x.region===region&&x.name===name);if(h){h.type='전문병원';h.specialty=specialty}});
 const hospiceRows=[
 ['서울','서울성모병원','입원형·가정형·자문형'],['서울','가톨릭대학교 여의도성모병원','입원형·가정형'],['서울','고려대학교 구로병원','입원형·자문형'],['서울','중앙보훈병원','입원형·가정형'],['서울','국립중앙의료원','입원형·자문형'],
