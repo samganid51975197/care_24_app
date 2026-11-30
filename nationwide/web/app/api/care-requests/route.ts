@@ -83,6 +83,7 @@ async function handlePOST(req:Request, actor?:Actor) {
     if(actor?.role!=="admin")try{assertNoNonAdminContractFields(body)}catch(e){return Response.json({error:e instanceof Error?e.message:"간병비·계약금액은 관리자만 입력할 수 있습니다."},{status:403});}
     const required = ["requesterName", "requesterPhone", "patientName", "patientGender", "patientAge", "patientWeight", "diagnosis", "patientCondition", "building", "floorName", "ward", "careType", "startDate"];
     if (!required.every((key) => String(body[key] || "").trim())) return Response.json({ error: "필수 의뢰 항목을 모두 작성해 주세요." }, { status: 400 });
+    if (!/^(?:0|[1-9]\d?|1[01]\d|120)$/.test(String(body.patientAge))) return Response.json({ error: "환자 나이는 0~120 사이의 숫자로 입력해 주세요." }, { status: 400 });
     const draft = String(body.action) === "save";
     if(!actor&&draft)return Response.json({error:"로그인 없이 작성한 의뢰는 이 기기에 임시 저장됩니다. 공개 동의 후 상황판 공개하기를 눌러 접수해 주세요."},{status:400});
     let publicAccess:{phone:string,pin:string,secret:string|undefined}|null=null;
