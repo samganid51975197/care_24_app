@@ -84,13 +84,13 @@ export default function LiveMatching({requestSequence=0,hospitalId}:{requestSequ
         setDrafts(j.drafts||[]);setProgress(j.progress||[]);setProfiles(j.profiles||[]);setStats(j.stats||emptyStats);setBoardLoading(false);
         setUpdated(new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}));
       }else if(r.status===401){
-        setPublicRequestMode(true);setRestricted(true);setDrafts([]);setProgress([]);setProfiles([]);setUpdated("간병 신청은 간병인 로그인 후 가능합니다");
+        setPublicRequestMode(true);setRestricted(true);setRequests([]);setDrafts([]);setProgress([]);setProfiles([]);setUpdated("간병 신청은 간병인 로그인 후 가능합니다");
         const routeHospitalId=window.location.pathname.match(/^\/hospitals\/([^/]+)\/?$/)?.[1];
         const publicHospitalId=hospitalId|| (routeHospitalId?decodeURIComponent(routeHospitalId):"");
         if(publicHospitalId){
           const summaryResponse=await fetch(`/api/care-requests?summary=1&hospital=${encodeURIComponent(publicHospitalId)}`,{cache:"no-store"}),summary=await summaryResponse.json();
           if(generation!==loadGeneration.current)return;
-          if(summaryResponse.ok){setStats(summary.stats||emptyStats);setRequests(summary.requests||[]);setBoardLoading(false)}
+          if(summaryResponse.ok){setStats(summary.stats||emptyStats);setRequests([]);setBoardLoading(false)}
           else{setMessage(summary.error||"상황판 공개 의뢰를 불러오지 못했습니다.");setBoardLoading(false)}
         }else{setRequests([]);setStats(emptyStats);setBoardLoading(false)}
       }else{setMessage(j.error||"현황을 불러오지 못했습니다.");setBoardLoading(false)}
