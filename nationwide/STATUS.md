@@ -1,5 +1,13 @@
 # 운영 상태 — 2026-09-26 확인
 
+## 운영 배포 — 2026-12-03 (도근)
+
+- 22:25 release `/opt/care24/releases/20261203-pr14-9f85b82` (main `9f85b82`, PR #14 + #16 + #18): 비로그인 상황판은 건수(stats)만 공개(A안), 비로그인 본인 조회는 draft 번호·상태와 공개 동의만 허용, 가입 신청 화면 문의 연락처 표시, 다사랑중앙병원·화홍병원 목록 반영.
+- 빌드: 서버 메모리 부족(TypeScript 단계 OOM)으로 외부 Linux에서 `npm ci`·`npm run build` 후 묶음 전달. 묶음 SHA-256 `57563528666c3f7402b222982e08eacd1da20c03ffb1c53e728741681acd5dd7`. 이전 release의 APK 2.0.3·2.0.4 복사, 소유자 care24:care24.
+- 실행 지정: `/etc/systemd/system/care24.service.d/` 의 `z`×52 + `-20261203-pr14.conf` (직전 `z`×51 `-20261108-fix.conf`). 이전 release는 복구용으로 보존.
+- 확인: 서비스 active·재시작 0회, `/signup` 200(앱·nginx), 비로그인 `?summary=1` 응답 stats만, 비로그인 목록 401.
+- DB·service.env·nginx 변경 없음. 배포 전 DB 백업 `/root/care24-backup-20261203/`.
+
 ## 운영 배포 — 2026-11-08 (도근)
 
 - 20:00 release `/opt/care24/releases/20261108-port-60b48a0` (main `1ffcdfe`, PR #5 + PR #10): 비로그인 간병 의뢰 저장·공개, 전화번호+4자리 본인 확인, care24-v3 9/28 커밋 이식(간병인 보험·현금영수증 안내, 강남세브란스 배치도).
