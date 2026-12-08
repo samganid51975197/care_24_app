@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const context=vm.createContext({});
 const root=new URL('../public/regional/',import.meta.url);
-for(const file of ['hospitals.js','care-facilities.js','inpatient-hospitals.js','hospice-directory.js'])vm.runInContext(fs.readFileSync(new URL(file,root),'utf8'),context);
+for(const file of ['hospitals.js','care-facilities.js','rehabilitation-departments.js','inpatient-specialties.js','korean-hospitals.js','inpatient-hospitals.js','hospice-directory.js'])vm.runInContext(fs.readFileSync(new URL(file,root),'utf8'),context);
 const {nursing,rehab,care,directory}=vm.runInContext('({nursing:nursingHospitals,rehab:rehabilitationHospitals,care:careFacilities,directory:directoryHospitals})',context);
 const catalog=JSON.parse(fs.readFileSync(new URL('../lib/hospital-catalog.json',import.meta.url),'utf8'));
 test('official snapshots cover 17 nursing regions, with exact duplicate names/addresses removed',()=>{assert.equal(nursing.length,1285);assert.equal(new Set(nursing.map(h=>h.region)).size,17);assert.equal(new Set(nursing.map(h=>h.name+'|'+h.address)).size,1285);assert.equal(rehab.length,71);assert(rehab.every(h=>h.rehabDesignation));});
