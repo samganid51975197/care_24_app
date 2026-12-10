@@ -1,4 +1,4 @@
-// HIRA 2026-06 registered rehabilitation departments + NRC designated institutions.
+// HIRA 2026-06 registered rehabilitation departments + NRC designated institutions. Includes later official local additions.
 const rehabilitationDirectory=[
   {
     "id": "rehab-official-54",
@@ -34781,5 +34781,24 @@ const rehabilitationDirectory=[
     "source": "https://opendata.hira.or.kr/op/opc/selectOpenData.do?sno=11925",
     "sourceDate": "2026-06",
     "sourceLabel": "건강보험심사평가원 진료과목 재활의학과 신고 현황 (2026년 6월)"
+  },
+  {
+    "id": "gangdong-samsung-rehab",
+    "name": "강동삼성재활의학과병원",
+    "region": "서울",
+    "city": "강동구",
+    "address": "서울특별시 강동구 천호대로 1165 (길동)",
+    "phone": "02-488-7114",
+    "type": "일반병원",
+    "kind": "병원",
+    "legalType": "병원",
+    "rehabDepartment": true,
+    "inpatientBeds": 125,
+    "inpatientVerified": true,
+    "directoryVerified": true,
+    "directoryHidden": false,
+    "source": "https://data.seoul.go.kr/dataList/OA-16183/S/1/datasetView.do",
+    "sourceDate": "2026-10-11",
+    "sourceLabel": "서울시 강동구 병원 인허가 정보 · 재활의학과 확인"
   }
 ];
