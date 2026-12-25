@@ -1,0 +1,7 @@
+.paperHead{display:flex;align-items:center;gap:20px;margin:-4px -4px 22px;padding:18px 20px;border:1px solid #c6d8d1;border-radius:14px;background:linear-gradient(115deg,#f2f8f5,#fff)}
+.paperHead img{width:92px;height:92px;object-fit:contain;border:1px solid #71958d;border-radius:8px;padding:5px;background:#fff;flex:none}
+.paperHead span{color:#286653;font-size:12px;font-weight:800;letter-spacing:.08em}
+.paperHead h3{margin:5px 0 4px;font-size:clamp(20px,3vw,27px);color:#173f36}
+.paperHead p{margin:0;color:#586e64;font-size:14px}
+.signaturePad{display:block;width:100%;height:130px;border:1px dashed #8ba79c;border-radius:9px;background:#fff;touch-action:none;cursor:crosshair}
+@media(max-width:520px){.paperHead{gap:12px;padding:13px}.paperHead img{width:66px;height:66px}.paperHead p{font-size:12px}}
