@@ -37,7 +37,7 @@ const blankTerms=[
 export default function RequestContractEditor({id,content,busy,onSubmit}:{id:number;content:string;busy:boolean;onSubmit:(action:string,body:{party:string;content:string})=>void}) {
  const [fields,setFields]=useState(()=>readContractFields(content));
  const [review,setReview]=useState(false);
- const [signature,setSignature]=useState(fields.patientSignature.includes('자필서명: ')?fields.patientSignature.split('자필서명: ').at(-1)||'':'');
+ const [signature,setSignature]=useState(fields.patientSignature.includes('자필서명: ')?fields.patientSignature.split('자필서명: ').pop()||'':'');
  const [signerName,setSignerName]=useState(fields.patientSignature.split(' / 자필서명: ')[0]||'');
  const [drawing,setDrawing]=useState(false);
  const update=(name:keyof typeof fields,value:string)=>setFields(previous=>({...previous,[name]:value}));
@@ -45,7 +45,7 @@ export default function RequestContractEditor({id,content,busy,onSubmit}:{id:num
   const bounds=event.currentTarget.getBoundingClientRect();
   const x=Math.max(0,Math.min(560,((event.clientX-bounds.left)/bounds.width)*560));
   const y=Math.max(0,Math.min(130,((event.clientY-bounds.top)/bounds.height)*130));
-  setSignature(previous=>`${previous}${previous?' L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`);
+  setSignature(previous=>{const next=`${previous}${previous?' L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`;return next.length<=2500?next:previous});
  };
  return <form className="request-contract-editor" onSubmit={e=>{
   e.preventDefault();
@@ -61,7 +61,7 @@ export default function RequestContractEditor({id,content,busy,onSubmit}:{id:num
    <label>간병비 (원)<input name="fee" type="number" min="0" step="1" required value={fields.fee} onChange={e=>update('fee',e.target.value)} placeholder="합의한 금액을 입력"/></label>
    <label>간병비 지급 기준<input name="period" value="24시간" readOnly/></label>
   </div>
-  <label>계약서 본문<textarea name="content" required maxLength={10500} rows={18} value={fields.body} onChange={e=>update('body',e.target.value)} placeholder={'계약기간, 서비스 내용·장소·시간, 휴일, 비용·지급방법, 사고 처리, 특이사항을 입력하세요.'}/></label>
+  <label>계약서 본문<textarea name="content" required maxLength={8500} rows={18} value={fields.body} onChange={e=>update('body',e.target.value)} placeholder={'계약기간, 서비스 내용·장소·시간, 휴일, 비용·지급방법, 사고 처리, 특이사항을 입력하세요.'}/></label>
   <CareDepositGuide/>
   <label>계약일<input name="contractDate" type="date" required value={fields.date} onChange={e=>update('date',e.target.value)}/></label>
   <section className="contract-signature-box" aria-label="환자 또는 보호자 자필 서명"><h4>환자·보호자 자필 서명</h4><p>서명란에 손가락이나 마우스로 서명해 주세요.</p><svg className={styles.signaturePad} viewBox="0 0 560 130" role="img" aria-label="자필 서명 입력 영역" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);setDrawing(true);point(e)}} onPointerMove={e=>{if(drawing)point(e)}} onPointerUp={()=>setDrawing(false)} onPointerCancel={()=>setDrawing(false)}><path d={signature} fill="none" stroke="#173f36" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><text x="16" y="112" fill="#8a9691" fontSize="13">여기에 서명</text></svg><div className="contract-signature-actions"><label>서명자 성명<input value={signerName} maxLength={100} placeholder="환자 또는 보호자 성명" onChange={e=>setSignerName(e.target.value)}/></label><Button type="button" variant="outline" onClick={()=>setSignature('')}>서명 지우기</Button></div>{!signature&&<small className="contract-signature-hint">보내기 전에 자필 서명을 입력해 주세요.</small>}</section>
@@ -70,3 +70,4 @@ export default function RequestContractEditor({id,content,busy,onSubmit}:{id:num
   {review&&<section className="request-contract-review" aria-label="작성한 계약서 확인"><h4>작성한 계약서 확인</h4><p role="status">아래 내용을 확인해 주세요. 아직 저장하거나 보내지 않았습니다.</p><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{writeContractFields({...fields,patientSignature:signature?`${signerName} / 자필서명: ${signature}`:fields.patientSignature})}</pre></section>}
  </form>;
 }
+
