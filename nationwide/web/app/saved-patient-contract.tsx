@@ -6,7 +6,7 @@ export default function SavedPatientContract({id,workflow:w,busy,onSubmit}:{id:n
  const submission=w.submissions?.patient;
  const content=w.notifiedAt?w.patientContract:(submission?.content||w.patientContract||'');
  const signature=content?readContractFields(content).patientSignature:'';
- const signedPath=signature.includes('자필서명: ')?signature.split('자필서명: ').at(-1)||'':'';
+ const signedPath=signature.includes('자필서명: ')?signature.split('자필서명: ').pop()||'':'';
  const safePath=/^(?:M|L)\d+(?:\.\d+)? \d+(?:\.\d+)?(?: (?:M|L)\d+(?:\.\d+)? \d+(?:\.\d+)?)*$/.test(signedPath)?signedPath:'';
  const displayContent=content.replace(/(환자\(보호자\) 성명 및 서명: [^\n]*?)자필서명: [ML0-9. -]+/,'$1자필 서명 입력 완료');
  const status=w.notifiedAt?'계약·일정 통보 완료':submission?.status==='sent'?'협회(간병24)에 제출된 계약서':content?'저장된 계약서 · 미통보':'';
